@@ -36,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 3. Mata Kuliah Dasar (Modul 3)
+        // 3. Mata Kuliah Pertama
         $course1 = MataKuliah::updateOrCreate(
             ['kode_mk' => 'IF301'],
             [
@@ -48,22 +48,25 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 4. Daftarkan Mahasiswa ke Mata Kuliah Pertama (status approved)
+        // 4. Pendaftaran Mahasiswa Pertama
         $course1->students()->syncWithoutDetaching([
             $mahasiswa1->id => ['status' => 'approved'],
         ]);
 
-        // 5. Tambahkan Materi Contoh
+        // 5. Materi Contoh
         Material::updateOrCreate(
-            ['course_id' => $course1->id, 'minggu_ke' => 1, 'urutan' => 1],
+            [
+                'course_id' => $course1->id,
+                'minggu_ke' => 1,
+                'urutan' => 1,
+            ],
             [
                 'judul' => 'Pengenalan Arsitektur MVC & Routing di Laravel 12',
                 'konten' => 'Mempelajari alur HTTP Request, Route Middleware, Controller, dan pembuatan View menggunakan Blade Template.',
             ]
         );
 
-        // TODO 8: Tambahkan minimal 2 mata kuliah lagi dengan semester berbeda, 1 mahasiswa tambahan, 2 tugas, dan contoh data submission
-
+        // 6. Mata Kuliah Kedua
         $course2 = MataKuliah::updateOrCreate(
             ['kode_mk' => 'IF302'],
             [
@@ -75,6 +78,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 7. Mata Kuliah Ketiga
         $course3 = MataKuliah::updateOrCreate(
             ['kode_mk' => 'IF303'],
             [
@@ -86,6 +90,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 8. Akun Mahasiswa Kedua
         $mahasiswa2 = User::updateOrCreate(
             ['email' => 'mahasiswa2@celoe.test'],
             [
@@ -96,6 +101,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 9. Pendaftaran Mahasiswa ke Mata Kuliah
         foreach ([$course1, $course2, $course3] as $course) {
             $course->students()->syncWithoutDetaching([
                 $mahasiswa2->id => ['status' => 'approved'],
@@ -110,6 +116,7 @@ class DatabaseSeeder extends Seeder
             $mahasiswa1->id => ['status' => 'approved'],
         ]);
 
+        // 10. Tugas Pertama
         $assignment1 = Assignment::updateOrCreate(
             [
                 'course_id' => $course1->id,
@@ -121,6 +128,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 11. Tugas Kedua
         $assignment2 = Assignment::updateOrCreate(
             [
                 'course_id' => $course2->id,
@@ -132,27 +140,27 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 12. Submission Pertama
         Submission::updateOrCreate(
             [
                 'assignment_id' => $assignment1->id,
-                'student_id' => $mahasiswa1->id,
+                'user_id' => $mahasiswa1->id,
             ],
             [
-                'file_path' => 'submissions/tugas-laravel-ahmad.pdf',
-                'catatan' => 'Berikut hasil pengerjaan tugas Laravel.',
-                'status' => 'submitted',
+                'jawaban' => 'Berikut hasil pengerjaan tugas Laravel oleh Ahmad Pratama.',
+                'submitted_at' => now(),
             ]
         );
 
+        // 13. Submission Kedua
         Submission::updateOrCreate(
             [
                 'assignment_id' => $assignment2->id,
-                'student_id' => $mahasiswa2->id,
+                'user_id' => $mahasiswa2->id,
             ],
             [
-                'file_path' => 'submissions/tugas-database-siti.pdf',
-                'catatan' => 'Berikut hasil pengerjaan tugas database.',
-                'status' => 'submitted',
+                'jawaban' => 'Berikut hasil pengerjaan tugas database oleh Siti Aisyah.',
+                'submitted_at' => now(),
             ]
         );
     }
